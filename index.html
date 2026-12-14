@@ -1,48 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piano</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Playable 18-key browser piano with real MP3 note samples, QWERTY keyboard bindings, active key animations, and responsive layout." />
+  <title>Piano — Browser Synth</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Crect x='10' y='14' width='44' height='36' rx='6' fill='%23ffffff'/%3E%3Crect x='19' y='14' width='8' height='22' rx='2' fill='%230f172a'/%3E%3Crect x='37' y='14' width='8' height='22' rx='2' fill='%230f172a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <main class="stage">
+    <header class="hero">
+      <p class="eyebrow">Web Audio Instrument</p>
+      <h1>Piano</h1>
+      <p id="noteStatus" class="status" role="status" aria-live="polite">
+        Click any key or press keyboard keys (White: Q–P, L · Black: Z–M)
+      </p>
+    </header>
 
-    <h1>
-        Piano
-    </h1>`
-
-    <div class="piano">
-
+    <div class="piano-wrap">
+      <div class="piano" role="group" aria-label="18-key piano">
         <div class="upper">
-            <div class="A">C#</div>
-            <div class="B">D#</div>
-            <div class="transparent"><TT></TT></div>
-            <div class="C">F#</div>
-            <div class="D">G#</div>
-            <div class="E">Bb</div>
-            <div class="transparent"><TT></TT></div>
-            <div class="F">C#1</div>
-            <div class="G">D#1</div>
+          <button type="button" class="black-key A" data-note="C#" data-key="z" data-src="Cc.mp3"><span>C#</span><small>Z</small></button>
+          <button type="button" class="black-key B" data-note="D#" data-key="x" data-src="Dd.mp3"><span>D#</span><small>X</small></button>
+          <div class="spacer" aria-hidden="true"></div>
+          <button type="button" class="black-key C" data-note="F#" data-key="c" data-src="Ff.mp3"><span>F#</span><small>C</small></button>
+          <button type="button" class="black-key D" data-note="G#" data-key="v" data-src="Gg.mp3"><span>G#</span><small>V</small></button>
+          <button type="button" class="black-key E" data-note="Bb" data-key="b" data-src="Bb.mp3"><span>Bb</span><small>B</small></button>
+          <div class="spacer" aria-hidden="true"></div>
+          <button type="button" class="black-key F" data-note="C#1" data-key="n" data-src="C1c.mp3"><span>C#1</span><small>N</small></button>
+          <button type="button" class="black-key G" data-note="D#1" data-key="m" data-src="D1d.mp3"><span>D#1</span><small>M</small></button>
         </div>
+
         <div class="lower">
-            <div class="I">C</div>
-            <div class="J">D</div>`
-            <div class="K">E</div>
-            <div class="L">F</div>
-            <div class="M">G</div>
-            <div class="N">A</div>
-            <div class="O">B</div>
-            <div class="P">C1</div>
-            <div class="Q">D1</div>
-            <div class="R">E1</div>
-            <div class="S">F1</div>
+          <button type="button" class="white-key I" data-note="C" data-key="q" data-src="C.mp3"><span>C</span><small>Q</small></button>
+          <button type="button" class="white-key J" data-note="D" data-key="w" data-src="D.mp3"><span>D</span><small>W</small></button>
+          <button type="button" class="white-key K" data-note="E" data-key="e" data-src="E.mp3"><span>E</span><small>E</small></button>
+          <button type="button" class="white-key L" data-note="F" data-key="r" data-src="F.mp3"><span>F</span><small>R</small></button>
+          <button type="button" class="white-key M" data-note="G" data-key="t" data-src="G.mp3"><span>G</span><small>T</small></button>
+          <button type="button" class="white-key N" data-note="A" data-key="y" data-src="A.mp3"><span>A</span><small>Y</small></button>
+          <button type="button" class="white-key O" data-note="B" data-key="u" data-src="B.mp3"><span>B</span><small>U</small></button>
+          <button type="button" class="white-key P" data-note="C1" data-key="i" data-src="C1.mp3"><span>C1</span><small>I</small></button>
+          <button type="button" class="white-key Q" data-note="D1" data-key="o" data-src="D1.mp3"><span>D1</span><small>O</small></button>
+          <button type="button" class="white-key R" data-note="E1" data-key="p" data-src="E1.mp3"><span>E1</span><small>P</small></button>
+          <button type="button" class="white-key S" data-note="F1" data-key="l" data-src="F1.mp3"><span>F1</span><small>L</small></button>
         </div>
+      </div>
     </div>
+  </main>
 
+  <script src="piano.js"></script>
 </body>
-<script src="piano.js"></script>
-
 </html>
